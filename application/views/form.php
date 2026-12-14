@@ -1,4 +1,3 @@
-
 <?php
 $post = $this->input->post();
 $list = array();
@@ -28,7 +27,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
 ?>
 
 <style>
-/* MAIN CONTAINER */
 .invoice-form {
     max-width: 1000px;
     margin: 0 auto;
@@ -36,7 +34,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     font-family: inherit;
 }
 
-/* HEADING */
 .invoice-heading {
     margin-bottom: 25px;
 }
@@ -54,7 +51,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     margin: 0;
 }
 
-/* MAIN CARD */
 .invoice-card {
     background: #ffffff;
     border: 1px solid #e5eeee;
@@ -63,7 +59,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     box-shadow: 0 5px 20px rgba(0, 80, 80, 0.05);
 }
 
-/* SECTION */
 .form-section {
     margin-bottom: 32px;
 }
@@ -96,7 +91,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     margin: 0;
 }
 
-/* FORM GRID */
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -139,7 +133,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     box-shadow: 0 0 0 3px rgba(0, 158, 131, 0.10);
 }
 
-/* ITEM LIST */
 .item-list {
     display: flex;
     flex-direction: column;
@@ -176,7 +169,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     box-shadow: 0 0 0 3px rgba(0, 158, 131, 0.08);
 }
 
-/* REMOVE BUTTON */
 .remove-item {
     width: 38px;
     height: 38px;
@@ -199,7 +191,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     color: #c03939;
 }
 
-/* INLINE ERROR */
 .item-error {
     display: none;
     align-items: center;
@@ -230,7 +221,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     flex-shrink: 0;
 }
 
-/* ADD ITEM BUTTON */
 .btn-add {
     display: inline-flex;
     align-items: center;
@@ -259,7 +249,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     line-height: 1;
 }
 
-/* UPLOAD AREA */
 .upload-area {
     padding: 28px 20px;
     border: 1.5px dashed #b8d9d3;
@@ -297,7 +286,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     font-size: 13px;
 }
 
-/* ERROR MESSAGE */
 .form-error {
     padding: 12px 15px;
     margin-bottom: 22px;
@@ -308,7 +296,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     font-size: 14px;
 }
 
-/* FOOTER */
 .form-footer {
     display: flex;
     justify-content: flex-end;
@@ -317,7 +304,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     border-top: 1px solid #edf0f0;
 }
 
-/* SUBMIT BUTTON */
 .btn-submit {
     min-width: 220px;
     height: 49px;
@@ -353,7 +339,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     font-weight: 400;
 }
 
-/* RESPONSIVE */
 @media (max-width: 650px) {
     .invoice-card {
         padding: 20px 15px;
@@ -392,7 +377,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
 }
 </style>
 
-
 <div class="invoice-form">
 
     <div class="invoice-heading">
@@ -410,7 +394,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
 
         <?= form_open_multipart('invoices/form/'.($inv ? $inv->id : '')) ?>
 
-        <!-- SECTION 01 -->
         <div class="form-section">
 
             <div class="section-heading">
@@ -453,8 +436,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
             </div>
         </div>
 
-
-        <!-- SECTION 02 -->
         <div class="form-section">
 
             <div class="section-heading">
@@ -499,7 +480,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
 
             </div>
 
-            <!-- INLINE NOTIFICATION -->
             <div id="itemError" class="item-error">
                 <span class="item-error-icon">!</span>
                 <span>Minimal harus ada satu item tagihan.</span>
@@ -515,8 +495,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
 
         </div>
 
-
-        <!-- SECTION 03 -->
         <div class="form-section">
 
             <div class="section-heading">
@@ -546,8 +524,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
 
         </div>
 
-
-        <!-- FOOTER BUTTON -->
         <div class="form-footer">
 
             <button type="submit" class="btn-submit">
@@ -562,7 +538,6 @@ $invoice_date = $post['date'] ?? ($inv->invoice_date ?? date('Y-m-d'));
     </div>
 
 </div>
-
 
 <script>
 function addItem() {
@@ -579,7 +554,6 @@ function addItem() {
 
     hideItemError();
 }
-
 
 function removeItem(button) {
 
@@ -598,13 +572,11 @@ function removeItem(button) {
     }
 }
 
-
 function showItemError() {
 
     document.getElementById('itemError').classList.add('show');
 
 }
-
 
 function hideItemError() {
 
