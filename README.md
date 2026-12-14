@@ -20,10 +20,7 @@ Password semua akun: `password123`
 | vendor2 | Vendor |
 
 ## Lampiran
-File disimpan di `C:\xampp\mulia_uploads` (di luar htdocs) dan hanya bisa diunduh lewat aplikasi setelah pengecekan pemilik.
+Disimpan di luar htdocs (`C:\xampp\mulia_uploads`) agar tidak bisa diakses langsung dari browser.
 
 ## Jawaban query
 Lihat file `query_flat_database.docx`.
-
-## Catatan
-Untuk demo lokal. PHP 7.4 dan 8.1 sudah tidak didukung, jadi jangan di-online-kan tanpa memperbarui versinya.
