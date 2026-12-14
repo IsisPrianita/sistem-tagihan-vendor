@@ -23,4 +23,4 @@ Password semua akun: `password123`
 Disimpan di luar htdocs (`C:\xampp\mulia_uploads`) agar tidak bisa diakses langsung dari browser.
 
 ## Jawaban query
-Lihat file `query_flat_database`.
+Lihat file `jawaban studi kasus/query_flat_database.docx` (berisi query, hasil, dan screenshot HeidiSQL).
