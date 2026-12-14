@@ -2,7 +2,6 @@
 class Invoices extends MY_Controller {
     public function __construct() { parent::__construct(); $this->require_role('vendor'); }
 
-    // Semua akses tagihan lewat sini: hanya milik vendor yang login
     private function own($id) {
         $inv = $this->db->get_where('invoices', array('id'=>(int)$id, 'vendor_id'=>$this->user->id))->row();
         if (!$inv) { show_404(); }
@@ -30,6 +29,7 @@ class Invoices extends MY_Controller {
         $date = (string)$this->input->post('date');
         $d = DateTime::createFromFormat('Y-m-d', $date);
         if ($number === '' || strlen($number) > 50 || !$d || $d->format('Y-m-d') !== $date) { return 'Nomor dan tanggal tagihan wajib diisi.'; }
+        if ($date > date('Y-m-d')) { return 'Tanggal tagihan tidak boleh melebihi hari ini.'; }
         $desc = (array)$this->input->post('desc'); $amount = (array)$this->input->post('amount');
         $items = array(); $total = 0;
         foreach ($desc as $i => $text) {
@@ -55,7 +55,6 @@ class Invoices extends MY_Controller {
 
         $this->db->trans_start();
         if ($inv) {
-            // kunci baris agar tidak bisa diubah bersamaan dengan konfirmasi
             $now = $this->db->query('SELECT status FROM invoices WHERE id=? FOR UPDATE', array($inv->id))->row();
             if ($now->status !== 'draft') { $this->db->trans_complete(); return 'Tagihan sudah dikonfirmasi.'; }
             $this->db->update('invoices', $data, array('id'=>$inv->id)); $id = $inv->id;

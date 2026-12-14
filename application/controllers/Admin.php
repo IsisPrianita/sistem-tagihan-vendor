@@ -33,7 +33,7 @@ class Admin extends MY_Controller {
     }
     public function report() {
         $from = (string)($this->input->get('from') ?: date('Y-01-01'));
-        $to = (string)($this->input->get('to') ?: date('Y-m-d'));
+        $to = (string)($this->input->get('to') ?: date('Y-12-31'));
         $rows = $this->db->query("SELECT u.vendor_name, COALESCE(SUM(i.total),0) total FROM users u
             LEFT JOIN invoices i ON i.vendor_id=u.id AND i.status='confirmed' AND i.invoice_date BETWEEN ? AND ?
             WHERE u.role='vendor' GROUP BY u.id, u.vendor_name ORDER BY u.vendor_name", array($from,$to))->result();
