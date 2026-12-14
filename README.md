@@ -23,4 +23,4 @@ Password semua akun: `password123`
 Disimpan di luar htdocs (`C:\xampp\mulia_uploads`) agar tidak bisa diakses langsung dari browser.
 
 ## Jawaban query
-Lihat file `Soal No 2.pdf`.
+Lihat file `TEST - Isis Prianita.pdf`.
